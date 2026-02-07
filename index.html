@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>橋本 大知 - Webエンジニア スキルシート</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap');
+        
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .skill-item {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .skill-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #e5e7eb, transparent);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+            transform: translateY(20px);
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-4px);
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- ナビゲーション -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md shadow-sm z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="text-xl font-bold gradient-text">橋本 大知</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#profile" class="nav-link text-gray-700 hover:text-gray-900">プロフィール</a>
+                    <a href="#summary" class="nav-link text-gray-700 hover:text-gray-900">サマリー</a>
+                    <a href="#skills" class="nav-link text-gray-700 hover:text-gray-900">技術スキル</a>
+                    <a href="#experience" class="nav-link text-gray-700 hover:text-gray-900">実務経験</a>
+                </div>
+                <button class="md:hidden text-gray-700" id="mobile-menu-btn">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div class="hidden md:hidden bg-white border-t" id="mobile-menu">
+            <div class="px-4 py-4 space-y-3">
+                <a href="#profile" class="block text-gray-700 hover:text-gray-900">プロフィール</a>
+                <a href="#summary" class="block text-gray-700 hover:text-gray-900">サマリー</a>
+                <a href="#skills" class="block text-gray-700 hover:text-gray-900">技術スキル</a>
+                <a href="#experience" class="block text-gray-700 hover:text-gray-900">実務経験</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ヒーローセクション -->
+    <section id="profile" class="pt-24 pb-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center fade-in">
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold mb-4">
+                <span class="gradient-text">橋本 大知</span>
+            </h1>
+            <p class="text-xl sm:text-2xl text-gray-600 mb-2">Webエンジニア</p>
+            <p class="text-lg text-gray-500 mb-8">経験年数：5年</p>
+            <div class="bg-white rounded-2xl shadow-lg p-8 max-w-3xl mx-auto">
+                <p class="text-lg sm:text-xl text-gray-700 leading-relaxed">
+                    学生時代にエンジニアインターンを経験後、受託開発会社を起業。現在はITコンサルタントとして社会人経験を積みながら、土日祝日に本気でプロダクト・事業づくりに向き合える環境を探しています。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- サマリーセクション -->
+    <section id="summary" class="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl sm:text-4xl font-bold mb-8 text-center fade-in">サマリー</h2>
+            <div class="space-y-6 text-gray-700 leading-relaxed fade-in">
+                <p>
+                    三重県津市出身。小中高時代は地方でサッカーと水泳に打ち込み、大学進学を機に上京。
+                </p>
+                <p>
+                    大学入学後、「将来どう生きたいか」を考える中で、営業・エンジニアの両方のインターンを経験。営業インターンでは<strong class="text-gray-900">サービスの売り方</strong>を学び、「自分でサービスを作りたい」という思いからエンジニアに転向。
+                </p>
+                <p>
+                    初期は独学でWebサイト制作を行い、学生団体向けに営業・制作を行いながら実践経験を積む。その後、1年間の休学期間を利用して不動産テック企業に社員として参画し、実務ベースでWebアプリ開発を経験。
+                </p>
+                <p>
+                    在学中には、マーケティング兼受託開発会社を起業。顧客折衝から要件定義、設計、開発、保守まで一貫して担当し、事業としてのシステム開発を経験。
+                </p>
+                <p>
+                    大学卒業後は半年間の海外生活を経て、現在はITコンサルタント会社に新卒入社。
+                </p>
+                <p class="text-lg font-semibold text-gray-900 pt-4">
+                    <strong class="gradient-text">エンジニア視点とビジネス視点の両立</strong>を強みとし、課題解決に向き合う開発を志向しています。
+                </p>
+            </div>
+
+            <div class="mt-12 fade-in">
+                <h3 class="text-2xl font-bold mb-6 text-gray-900">強み</h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-6 skill-item">
+                        <h4 class="text-xl font-bold mb-3 text-gray-900">自走力と責任感</h4>
+                        <p class="text-gray-700">経験から培った、最後までやり切る姿勢</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl p-6 skill-item">
+                        <h4 class="text-xl font-bold mb-3 text-gray-900">顧客起点の開発</h4>
+                        <p class="text-gray-700">顧客とのコミュニケーションを起点とした、小〜中規模Webシステムの設計・開発</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-green-50 to-teal-50 rounded-xl p-6 skill-item">
+                        <h4 class="text-xl font-bold mb-3 text-gray-900">ビジネス理解</h4>
+                        <p class="text-gray-700">エンジニア視点とビジネス視点の両立による、課題解決型の開発</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技術スキルセクション -->
+    <section id="skills" class="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl sm:text-4xl font-bold mb-12 text-center fade-in">技術スキル</h2>
+            
+            <!-- プログラミング言語 -->
+            <div class="mb-12 fade-in">
+                <h3 class="text-2xl font-bold mb-6 text-gray-900">プログラミング言語</h3>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="bg-white rounded-lg p-6 shadow-md skill-item">
+                        <h4 class="text-xl font-bold mb-2 text-gray-900">PHP</h4>
+                        <p class="text-gray-600">実務経験2年以上</p>
+                        <p class="text-sm text-gray-500 mt-2">Zend Framework、Laravelでの開発経験あり</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-6 shadow-md skill-item">
+                        <h4 class="text-xl font-bold mb-2 text-gray-900">JavaScript</h4>
+                        <p class="text-gray-600">実務経験2年以上</p>
+                        <p class="text-sm text-gray-500 mt-2">Vue.js、React、Next.jsでの開発経験あり</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-6 shadow-md skill-item">
+                        <h4 class="text-xl font-bold mb-2 text-gray-900">Java</h4>
+                        <p class="text-gray-600">実務経験半年</p>
+                        <p class="text-sm text-gray-500 mt-2">Spring Bootでの開発経験あり</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- フレームワーク・ライブラリ -->
+            <div class="mb-12 fade-in">
+                <h3 class="text-2xl font-bold mb-6 text-gray-900">フレームワーク・ライブラリ</h3>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-xl font-semibold mb-4 text-gray-800">バックエンド</h4>
+                        <div class="space-y-3">
+                            <div class="bg-white rounded-lg p-4 shadow-md skill-item">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-semibold text-gray-900">Laravel</span>
+                                    <span class="text-sm text-gray-600">実務経験2年</span>
+                                </div>
+                                <p class="text-sm text-gray-500 mt-1">受託開発での主要フレームワークとして使用</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 shadow-md skill-item">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-semibold text-gray-900">Zend Framework</span>
+                                    <span class="text-sm text-gray-600">実務経験1年</span>
+                                </div>
+                                <p class="text-sm text-gray-500 mt-1">不動産テック企業での開発経験</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 shadow-md skill-item">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-semibold text-gray-900">Spring Boot</span>
+                                    <span class="text-sm text-gray-600">実務経験半年</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-semibold mb-4 text-gray-800">フロントエンド</h4>
+                        <div class="space-y-3">
+                            <div class="bg-white rounded-lg p-4 shadow-md skill-item">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-semibold text-gray-900">React</span>
+                                    <span class="text-sm text-gray-600">実務経験1年</span>
+                                </div>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 shadow-md skill-item">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-semibold text-gray-900">Next.js</span>
+                                    <span class="text-sm text-gray-600">実務経験1年</span>
+                                </div>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 shadow-md skill-item">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-semibold text-gray-900">Vue.js</span>
+                                    <span class="text-sm text-gray-600">実務経験半年</span>
+                                </div>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 shadow-md skill-item">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-semibold text-gray-900">ethers.js</span>
+                                    <span class="text-sm text-gray-600">開発経験1年</span>
+                                </div>
+                                <p class="text-sm text-gray-500 mt-1">ブロックチェーン関連</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- データベース・インフラ -->
+            <div class="mb-12 fade-in">
+                <h3 class="text-2xl font-bold mb-6 text-gray-900">データベース・インフラ</h3>
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div class="bg-white rounded-lg p-6 shadow-md skill-item">
+                        <h4 class="text-xl font-bold mb-2 text-gray-900">MySQL</h4>
+                        <p class="text-gray-600">実務経験2年</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-6 shadow-md skill-item">
+                        <h4 class="text-xl font-bold mb-2 text-gray-900">PostgreSQL</h4>
+                        <p class="text-gray-600">実務経験半年</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- その他ツール・技術 -->
+            <div class="fade-in">
+                <h3 class="text-2xl font-bold mb-6 text-gray-900">その他ツール・技術</h3>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white rounded-lg p-4 shadow-md skill-item text-center">
+                        <h4 class="font-semibold text-gray-900">Git / GitHub</h4>
+                        <p class="text-sm text-gray-600 mt-1">バージョン管理</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 shadow-md skill-item text-center">
+                        <h4 class="font-semibold text-gray-900">設計・ドキュメント</h4>
+                        <p class="text-sm text-gray-600 mt-1">要件定義書・基本設計書・詳細設計書</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 shadow-md skill-item text-center">
+                        <h4 class="font-semibold text-gray-900">DB設計</h4>
+                        <p class="text-sm text-gray-600 mt-1">ER図作成を含むデータベース設計</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 shadow-md skill-item text-center">
+                        <h4 class="font-semibold text-gray-900">顧客折衝</h4>
+                        <p class="text-sm text-gray-600 mt-1">要件定義フェーズでの顧客対応経験</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 実務経験セクション -->
+    <section id="experience" class="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl sm:text-4xl font-bold mb-12 text-center fade-in">実務経験・プロジェクト実績</h2>
+            
+            <!-- プロジェクト1 -->
+            <div class="mb-16 fade-in">
+                <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-8 shadow-lg">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-2xl sm:text-3xl font-bold text-gray-900">不動産テック企業でのWebアプリケーション開発</h3>
+                        <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold">2022.2 - 2023.2</span>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <h4 class="text-xl font-semibold mb-3 text-gray-900">プロジェクト概要</h4>
+                            <p class="text-gray-700 leading-relaxed">
+                                賃貸・売買・管理など不動産業務を一元管理できる、導入実績<strong class="text-gray-900">17,000社以上</strong>のオールインワン不動産業務支援システム「いえらぶクラウド」の開発に従事。
+                            </p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-xl font-semibold mb-3 text-gray-900">担当範囲</h4>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700 ml-4">
+                                <li>新規機能追加開発（要件定義から実装まで）</li>
+                                <li>既存機能改修</li>
+                                <li>保守・運用</li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-xl font-semibold mb-3 text-gray-900">使用技術</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-white px-4 py-2 rounded-full text-sm font-semibold text-gray-800">PHP（Zend Framework）</span>
+                                <span class="bg-white px-4 py-2 rounded-full text-sm font-semibold text-gray-800">MySQL</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg p-6">
+                            <h4 class="text-xl font-semibold mb-3 text-gray-900">成果・学び</h4>
+                            <p class="text-gray-700 leading-relaxed">
+                                独学でのWeb制作経験のみで参画し、当初はWebアプリケーションの仕組み理解からスタート。「アウトプットしながら学ぶ」姿勢を徹底し、1ヶ月間のトライアウトを合格。
+                            </p>
+                            <p class="text-gray-700 leading-relaxed mt-3">
+                                その後は休日も含めて学習を継続し、小規模なバグ修正から新機能開発まで担当範囲を拡大。最終的には<strong class="text-gray-900">新機能開発の要件定義から実装まで</strong>を任されるようになり、実務ベースでの開発力を身につけました。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- プロジェクト2 -->
+            <div class="fade-in">
+                <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-8 shadow-lg">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-2xl sm:text-3xl font-bold text-gray-900">マーケティング兼受託開発会社でのWebシステム開発</h3>
+                        <span class="bg-purple-100 text-purple-800 px-4 py-2 rounded-full text-sm font-semibold">2023.1 - 2024.6</span>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <h4 class="text-xl font-semibold mb-3 text-gray-900">プロジェクト概要</h4>
+                            <p class="text-gray-700 leading-relaxed">
+                                友人と立ち上げたマーケティング兼受託開発会社にて、Webシステム開発の責任者として参画。顧客折衝から開発、保守まで一貫して担当。
+                            </p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-xl font-semibold mb-3 text-gray-900">担当範囲</h4>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700 ml-4">
+                                <li>顧客折衝・ヒアリング</li>
+                                <li>要件定義</li>
+                                <li>基本設計・詳細設計</li>
+                                <li>DB設計（ER図作成）</li>
+                                <li>実装（フロントエンド・バックエンド）</li>
+                                <li>保守・運用</li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-xl font-semibold mb-3 text-gray-900">使用技術</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-white px-4 py-2 rounded-full text-sm font-semibold text-gray-800">Laravel</span>
+                                <span class="bg-white px-4 py-2 rounded-full text-sm font-semibold text-gray-800">Vue.js</span>
+                                <span class="bg-white px-4 py-2 rounded-full text-sm font-semibold text-gray-800">React</span>
+                                <span class="bg-white px-4 py-2 rounded-full text-sm font-semibold text-gray-800">Next.js</span>
+                                <span class="bg-white px-4 py-2 rounded-full text-sm font-semibold text-gray-800">MySQL</span>
+                                <span class="bg-white px-4 py-2 rounded-full text-sm font-semibold text-gray-800">PostgreSQL</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg p-6">
+                            <h4 class="text-xl font-semibold mb-3 text-gray-900">成果・学び</h4>
+                            <p class="text-gray-700 leading-relaxed">
+                                正解のない顧客課題に対し、「何を作るべきか」を言語化し、システムに落とし込む点を重視。初期は要件定義不足による手戻りや失注も経験したが、失敗を分析し、ヒアリング方法・設計プロセスを改善。
+                            </p>
+                            <p class="text-gray-700 leading-relaxed mt-3">
+                                結果として受注・開発の精度が向上し、<strong class="text-gray-900">1期目売上1,200万円、3期目には2,000万円超</strong>を達成。エンジニア視点とビジネス視点の両立により、顧客の課題解決に貢献しました。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 開発への想いセクション -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-gray-50 to-gray-100">
+        <div class="max-w-4xl mx-auto text-center fade-in">
+            <h2 class="text-3xl sm:text-4xl font-bold mb-8">開発への想い</h2>
+            <div class="bg-white rounded-2xl shadow-lg p-8 md:p-12 space-y-6">
+                <p class="text-lg text-gray-700 leading-relaxed">
+                    「楽しい」「価値がある」と感じたことには深く向き合い、最後までやり切る姿勢を大切にしています。
+                </p>
+                <p class="text-lg text-gray-700 leading-relaxed">
+                    顧客とのコミュニケーションを起点とした開発を通じて、エンジニア視点とビジネス視点の両立を実現し、真の課題解決につながるシステムを提供したいと考えています。
+                </p>
+                <p class="text-lg text-gray-700 leading-relaxed">
+                    現在はITコンサルタントとして社会人経験を積みながら、土日祝日に本気でプロダクト・事業づくりに向き合える環境を探しています。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- フッター -->
+    <footer class="bg-gray-900 text-white py-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto text-center">
+            <p class="text-gray-400">© 2026 橋本 大知. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- トップに戻るボタン -->
+    <button class="back-to-top bg-indigo-600 hover:bg-indigo-700 text-white p-4 rounded-full shadow-lg" id="back-to-top" aria-label="トップに戻る">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+        </svg>
+    </button>
+
+    <script>
+        // スムーズスクロール
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // モバイルメニューを閉じる
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                }
+            });
+        });
+
+        // スクロールアニメーション
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ナビゲーションバーのスクロール効果
+        let lastScroll = 0;
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                navbar.classList.add('shadow-lg');
+            } else {
+                navbar.classList.remove('shadow-lg');
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // トップに戻るボタン
+        const backToTopBtn = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // モバイルメニューの開閉
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // ページ読み込み時にヒーローセクションを表示
+        window.addEventListener('load', () => {
+            const heroSection = document.querySelector('#profile .fade-in');
+            if (heroSection) {
+                heroSection.classList.add('visible');
+            }
+        });
+    </script>
+</body>
+</html>
